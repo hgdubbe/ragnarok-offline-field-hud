@@ -1,0 +1,316 @@
+:host {
+  --field-font: system-ui, sans-serif;
+  color: var(--field-ink);
+  scrollbar-color: var(--field-scrollbar) var(--field-inset);
+}
+
+/* The stock component still lays out, drags and operates its own controls. */
+:host([id]:not(#ChatBox)) .ui-component-root > :is(div[id], .win, .pane),
+:host([data-window="companions"]) .frame {
+  background: var(--field-surface) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+  border-radius: 4px !important;
+  outline: 1px solid var(--field-line);
+  font-family: var(--field-font);
+}
+:is(.titlebar, .win_title, #Escape .top, :host([data-window="companions"]) .title) {
+  background: var(--field-chrome, var(--field-inset)) !important;
+  color: var(--field-accent) !important;
+  border-color: var(--field-line) !important;
+  border-bottom: 1px solid var(--field-line) !important;
+  border-radius: 3px 3px 0 0 !important;
+  text-shadow: none !important;
+}
+:is(.titlebar, .win_title) :is(.text, .title, .left, ui-text, .quest-top-panel-text) {
+  color: var(--field-accent) !important;
+  text-shadow: none !important;
+  font-family: var(--field-font) !important;
+}
+/* Some titlebars have a second bitmap-backed bar below the outer wrapper. */
+.titlebar > :is(.center, .top, .decor) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.titlebar > ui-image, #Escape .top > ui-image { opacity: 0; }
+
+:is(.panel, .content, .border, .body, .container, .footer, .subheader, .navigation, .navbar, .searchbar) {
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+:is(.ui-component-root, .frame) :is(input:not([type="button"]):not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: var(--field-inset) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+  accent-color: var(--field-accent);
+}
+:is(.ui-component-root, .frame) :is(button, ui-button, a, input, select, textarea):focus-visible {
+  outline: 1px solid var(--field-accent) !important;
+  outline-offset: -1px;
+}
+:is(.ui-component-root, .frame) :is(.switchtab, .tab > a, .tab-manager > a, .tabs > button) {
+  background: var(--field-inset) !important;
+  border-color: var(--field-line) !important;
+  border-radius: 3px !important;
+  color: var(--field-muted) !important;
+  text-shadow: none !important;
+}
+:is(.ui-component-root, .frame) :is(.switchtab.on, .tab.selected, .tab-manager > a.selected, .tabs > button.on) {
+  background: var(--field-raised) !important;
+  color: var(--field-accent) !important;
+  box-shadow: inset 0 -1px var(--field-accent) !important;
+}
+:is(.ui-component-root, .frame) :is(button, a):hover { border-color: var(--field-accent) !important; }
+
+/* Content surfaces whose sprites and labels are independent of the chrome. */
+:is(#EquipmentV4, #WinStats, #PartyFriends, #PartyFriendsV1)
+  :is(.panel, .content, .common_stats, .traits_panel, .trait_text, .navigation, .tab-manager) {
+  background: var(--field-inset) !important;
+  color: var(--field-ink) !important;
+}
+#EquipmentV4 :is(.item, .slot, .col1, .col3) {
+  background-color: var(--field-raised) !important;
+  border-color: var(--field-line) !important;
+  color: var(--field-ink) !important;
+}
+#EquipmentV4 .item span { color: var(--field-ink) !important; }
+#EquipmentV4 .col2 { background-image: none !important; }
+#WinStats :is(.panel, .common_stats, .traits_panel) :is(.group, .trait, label, span) {
+  color: var(--field-ink) !important;
+}
+#Quest :is(.quest-top-panel, .quest-right-panel, .quest-bottom-panel, .quest-left-panel, .quest-list) {
+  background: var(--field-inset) !important;
+  border-color: var(--field-line) !important;
+  color: var(--field-ink) !important;
+}
+/* The quest panels paint their paper background on pseudo-elements. */
+#Quest :is(.quest-top-panel, .quest-right-panel, .quest-bottom-panel, .quest-left-panel, .quest-list)::before,
+#Quest :is(.quest-top-panel, .quest-right-panel, .quest-bottom-panel, .quest-left-panel, .quest-list)::after {
+  background: transparent !important;
+  border-color: var(--field-line) !important;
+}
+#Quest :is(.quest-menu-item, .quest-item) {
+  background: var(--field-raised) !important;
+  border-color: var(--field-line) !important;
+  color: var(--field-ink) !important;
+}
+#Quest :is(.quest-menu-item, .quest-item)::before,
+#Quest :is(.quest-menu-item, .quest-item)::after {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+#Quest .quest-menu-item:is(.active,.selected,[data-active="true"]),
+#Quest :is(.quest-item-title, .quest-top-panel-text) { color: var(--field-accent) !important; }
+#Quest :is(.quest-item-summary, .quest-item-summary-text) { color: var(--field-ink) !important; }
+#Quest .close-quest-container-btn {
+  background: var(--field-raised) !important;
+  color: var(--field-ink) !important;
+  border: 1px solid var(--field-line) !important;
+}
+#Navigation :is(.center, .content, .search-field, .search-workspace, .search-results, .detail-pane,
+  .location-columns, .search-actions, .footer),
+#Bank .container,
+#Rodex .body, #ReadRodex .body, #WriteRodex .body,
+#GuildCompanion .win,
+#Reputation .rep_group_wrapper,
+:host(#Achievement) :is(.header, .sidebar, .pane-overview, .pane-listd, .bg-summary) {
+  background: var(--field-inset) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+:host(#Achievement) .ui-component-root {
+  background: var(--field-surface) !important;
+  color: var(--field-ink) !important;
+  outline: 1px solid var(--field-line);
+}
+:host(#Achievement) :is(.major-tab, .sub-tab) {
+  background: var(--field-raised) !important;
+  color: var(--field-muted) !important;
+}
+:host(#Achievement) :is(.major-tab.active, .sub-tab.active, .overall-points, .progress-text) {
+  color: var(--field-accent) !important;
+}
+#Rodex :is(.mail-item, .mail-content), #Reputation .rep_group_name { color: var(--field-ink) !important; }
+#Rodex .mail-content { background-image: none !important; }
+#Escape .container button {
+  background: var(--field-raised) !important;
+  border: 1px solid var(--field-line) !important;
+  border-radius: 3px !important;
+  color: var(--field-ink) !important;
+  text-shadow: none !important;
+}
+#Escape .container button:hover { color: var(--field-accent) !important; }
+
+/* The installed Companion Party Overhaul opens this plugin-owned roster. */
+:host([data-window="companions"]) :is(.frame > .body, .cw, .tabs) {
+  background: var(--field-inset) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+:host([data-window="companions"]) :is(.rh, .empty, .note, .sub, .label, .head) {
+  color: var(--field-muted) !important;
+}
+:host([data-window="companions"]) :is(button, .act, .ord) {
+  background: var(--field-raised) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+:host([data-window="companions"]) :is(button.on, .act.go) { color: var(--field-accent) !important; }
+
+/* Dock chat beside or above the combat HUD while retaining the native input. */
+:host(#ChatBox) {
+  left: calc(clamp(10px, 1.4vw, 22px) + env(safe-area-inset-left)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  right: auto !important;
+  max-width: calc((100vw - 574px) / 2 - 28px) !important;
+}
+#chatbox {
+  background: var(--field-chat) !important;
+  color: var(--field-ink) !important;
+  border: 1px solid var(--field-line) !important;
+  border-radius: 4px !important;
+  font-family: var(--field-font) !important;
+}
+#chatbox :is(.header, .body, .contentwrapper, .input, .battlemode) {
+  background: transparent !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+#chatbox .header { border-bottom: 1px solid var(--field-line) !important; }
+#chatbox .chat-tab {
+  background: transparent !important;
+  color: var(--field-muted) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+#chatbox .chat-tab.on {
+  color: var(--field-accent) !important;
+  box-shadow: inset 0 -1px var(--field-accent);
+}
+#chatbox .chat-tab a { color: inherit !important; }
+#chatbox .chat-message {
+  background-color: transparent !important;
+  color: var(--field-ink) !important;
+}
+#chatbox .chat-message[style*="106, 90, 0"] { color: var(--field-accent) !important; }
+#chatbox :is(.input, .wrapper, .input-chatbox) { color: var(--field-ink) !important; }
+#chatbox .input-chatbox {
+  background: var(--field-inset) !important;
+  caret-color: var(--field-accent);
+}
+#chatbox .input-chatbox:focus { outline: 1px solid var(--field-accent); outline-offset: -1px; }
+#chatbox .bmtoggle {
+  background-color: var(--field-raised) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+
+@media (max-width: 1080px) {
+  :host(#ChatBox) {
+    bottom: calc(143px + env(safe-area-inset-bottom)) !important;
+    max-width: min(360px, calc(100vw - 28px - env(safe-area-inset-left) - env(safe-area-inset-right))) !important;
+  }
+}
+@media (max-width: 460px) {
+  :host(#ChatBox) { bottom: calc(196px + env(safe-area-inset-bottom)) !important; }
+}
+/* Keep the dark Field palette when a legacy skin adds its own chrome. */
+:host([id]) :is(#EquipmentV4, #WinStats, #PartyFriends).sw .titlebar {
+  background: var(--field-chrome, var(--field-inset)) !important;
+}
+:host([id]) :is(#EquipmentV4, #WinStats, #PartyFriends).sw .titlebar .right .base {
+  background: var(--field-raised) !important;
+  color: var(--field-ink) !important;
+}
+:host([id]) :is(#EquipmentV4, #WinStats, #PartyFriends).sw
+  :is(.common_stats, .traits_panel, .trait_text, .navigation, .content) {
+  background: var(--field-inset) !important;
+  color: var(--field-ink) !important;
+}
+:host([id]) :is(#EquipmentV4, #WinStats, #PartyFriends).sw :is(.footer label, .group div, .trait div) {
+  color: var(--field-ink) !important;
+}
+#EquipmentV4.sw :is(.col1, .col3)::before { color: var(--field-muted) !important; }
+#EquipmentV4.sw .content .item span { color: var(--field-ink) !important; }
+
+#Quest .quest-menu-item { display: grid; place-items: center; }
+#Quest .quest-menu-item::after {
+  color: var(--field-ink);
+  font: 600 10px var(--field-font);
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+#Quest .quest-menu-item#active::after { content: "Active"; }
+#Quest .quest-menu-item#feature::after { content: "Recommended"; }
+#Quest .quest-menu-item#inactive::after { content: "Pending"; }
+#Quest .quest-menu-item#cooldown::after { content: "Cooldown"; }
+#Quest .quest-menu-item:hover::after { color: var(--field-accent); }
+#Quest .quest-item .quest-item-title .quest-item-title-text { color: var(--field-accent) !important; }
+#Quest .close-quest-container-btn::after {
+  content: "Close";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 10px var(--field-font);
+}
+#CheckAttendance :is(.day, .remaining-day-text, .remaining-text, .remaining-text-div) {
+  color: var(--field-muted) !important;
+}
+#CheckAttendance .close-container-btn {
+  background: var(--field-raised) !important;
+  color: var(--field-accent) !important;
+  border: 1px solid var(--field-line) !important;
+}
+#CheckAttendance .close-container-btn::after {
+  content: "Close";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 12px var(--field-font);
+}
+:host(#Escape) {
+  top: 50% !important;
+  bottom: auto !important;
+  translate: 0 -50%;
+  max-height: calc(100dvh - 30px);
+  overflow: auto;
+  z-index: 1200 !important;
+}
+:host(#Escape) #Escape .container button {
+  background: var(--field-raised) !important;
+  color: var(--field-ink) !important;
+  border-color: var(--field-line) !important;
+}
+:host(#Escape) #Escape .container :is(button:hover, button.cancel) { color: var(--field-accent) !important; }
+:host([data-window="companions"]) :is(.cw, .frame) :is(.hint, .muted, .empty, .note, .rh) {
+  color: var(--field-muted) !important;
+}
+:host(#ChatBox) #chatbox :is(.header .tab .chat-tab, .header .tab .chat-tab input) {
+  background: transparent !important;
+  color: var(--field-muted) !important;
+  border-color: transparent !important;
+  text-shadow: none !important;
+}
+:host(#ChatBox) #chatbox .header .tab .chat-tab.on { background: var(--field-chrome, transparent) !important; }
+:host(#ChatBox) #chatbox .header .tab .chat-tab.on,
+:host(#ChatBox) #chatbox .header .tab .chat-tab.on input { color: var(--field-accent) !important; }
+:host(#ChatBox) #chatbox :is(.input, .wrapper, .battlemode, .chat-message) {
+  background: transparent !important;
+  color: var(--field-ink) !important;
+}
+:host(#ChatBox) #chatbox .chat-message[style*="color: rgb(255, 255, 99)"],
+:host(#ChatBox) #chatbox .chat-message[style*="color: rgb(244, 210, 147)"] { color: var(--field-accent) !important; }
+:host(#ChatBox) #chatbox .chat-message[style*="color: rgb(255, 0, 0)"] { color: var(--field-danger) !important; }
+:host(#ChatBox) #chatbox .chat-message[style*="color: rgb(0, 255, 255)"] { color: var(--field-blue) !important; }
+:host(#ChatBox) #chatbox .input :is(.username, .message) {
+  color: var(--field-ink) !important;
+  text-shadow: none !important;
+}
+:host(#Escape) #Escape .container button::after {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+:host(#Escape) #Escape .container button.exit { color: var(--field-danger) !important; }
+:host(#ChatBox) #chatbox .chat-message .dii-name { color: var(--field-accent) !important; }
