@@ -8,10 +8,6 @@ Field HUD adds a compact action bar, player and target frames, a minimap, and do
 
 [Download the mod ZIP](https://git.miniserver.home.arpa/hen/ragnarok-offline-field-hud/releases) · [Contributor instructions](AGENTS.md)
 
-![Ragnarok appearance preset with Equipment, chat, and the minimap visible south of Prontera](docs/images/ragnarok-in-game.png)
-
-*The Ragnarok preset in the 1.8.5 desktop client on `prt_fild08`. This capture predates the compact desktop menu strip shown below.*
-
 ## What Field HUD does
 
 - **Combat HUD.** See player HP and SP, enemy HP when the client provides it, and nine native shortcuts with keybinds, stack counts, and cooldowns.
@@ -19,9 +15,7 @@ Field HUD adds a compact action bar, player and target frames, a minimap, and do
 - **Game menu.** Open the available native screens for Equipment, Status, Companions, quests, maps, social features, and options. The minimap keeps its live drawing and zoom controls.
 - **Three appearances.** Choose translucent charcoal **Dark**, warm parchment **Light**, or blue and silver **Ragnarok**. The selection applies to the HUD, chat, minimap controls, and supported game panels and is saved per browser and server origin.
 
-![Inventory, Skills, and Game flush with the upper-left screen edge](docs/images/compact-menu.png)
-
-*The 0.6.1 desktop strip is 26 pixels high visually, with 44-pixel-high click targets. This image uses the browser test preview.*
+*The 0.6.1 desktop strip is 26 pixels high visually, with 44-pixel-high click targets. *
 
 ## Install and play
 
