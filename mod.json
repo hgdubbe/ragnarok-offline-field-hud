@@ -1,5 +1,5 @@
 {
-  "name": "eG-Field HUD+",
+  "name": "eG-Field-HUDplus",
   "version": "0.6.1",
   "description": "Windowless action bar, player and target frames, a minimap, and docked game controls.",
   "requires": { "app": ">=1.8.5", "era": "any" }
