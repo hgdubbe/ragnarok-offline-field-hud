@@ -1,10 +1,10 @@
 # Field HUD
 
-**Mod browser and install folder:** `eG-Field-HUDplus`. If upgrading from `field-hud`, remove that old folder from the active mods directory before installing.
+**Mod browser and install folder:** `eG-Field-HUD-plus`. If upgrading from `field-hud`, remove that old folder from the active mods directory before installing.
 
 Field HUD adds a compact action bar, player and target frames, a minimap, and docked Inventory and Skills screens to Ragnarok Offline. A short strip at the screen edge opens the main game menus. Chat and the native panels share the selected appearance.
 
-**Ragnarok Offline 1.8.5 or newer** · **Game → Appearance** · **Install ID `eG-Field-HUDplus`**
+**Ragnarok Offline 1.8.5 or newer** · **Game → Appearance** · **Install ID `eG-Field-HUD-plus`**
 
 [Download the mod ZIP](https://git.miniserver.home.arpa/hen/ragnarok-offline-field-hud/releases) · [Contributor instructions](AGENTS.md)
 
@@ -26,10 +26,10 @@ Field HUD adds a compact action bar, player and target frames, a minimap, and do
 ## Install and play
 
 1. Download `field-hud-<version>.zip` from [Forgejo Releases](https://git.miniserver.home.arpa/hen/ragnarok-offline-field-hud/releases).
-2. Open **Settings → Mods → Add mod from folder…**, select the ZIP, enable **eG-Field-HUDplus**, and apply the change.
+2. Open **Settings → Mods → Add mod from folder…**, select the ZIP, enable **eG-Field-HUD-plus**, and apply the change.
 3. Reopen the game. Use **Game → Appearance** to choose a palette or **Game → Classic UI** to restore the stock interface. **Show Field HUD** switches back.
 
-Field HUD is standalone and client-only. The installed folder is `eG-Field-HUDplus`. Keep the game profile to retain its saved preferences.
+Field HUD is standalone and client-only. The installed folder is `eG-Field-HUD-plus`. Keep the game profile to retain its saved preferences.
 
 ## Verification
 
